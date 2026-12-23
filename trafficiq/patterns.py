@@ -47,7 +47,7 @@ def detect_peaks(df: pd.DataFrame, day_type: str = "weekday", threshold_quantile
     for p in periods:
         top = int(prof.loc[p].idxmax())
         out.append({"start_hour": p[0], "end_hour": p[-1] + 1, "busiest_hour": top, "median_volume": float(prof.loc[top]),
-                    "label": "AM peak" if top < 12 else "PM peak"})
+                    "label": "AM peak" if top < 11 else ("midday peak" if top < 15 else "PM peak")})
     return {"day_type": day_type, "threshold": float(cut), "profile": prof, "periods": out,
             "peak_to_offpeak": float(prof.max() / prof.min()) if prof.min() > 0 else float("nan")}
 

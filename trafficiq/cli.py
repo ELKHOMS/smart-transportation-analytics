@@ -47,7 +47,7 @@ def main(argv=None) -> int:
 
             f, summary = forecast(vol)
             print(summary.round(4).to_string(index=False))
-            print(f.head(24).round(0).to_string(index=False))
+            print(f.head(24).round({"forecast": 0, "lower": 0, "upper": 0}).to_string(index=False))
         elif a.cmd == "report":
             from .reports import build_sheets, html_report, to_excel_bytes
 

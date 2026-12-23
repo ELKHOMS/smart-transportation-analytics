@@ -71,7 +71,7 @@ def test_peaks_found_where_planted(volume):
     assert "AM peak" in labels and "PM peak" in labels
     assert 7 <= labels["AM peak"]["busiest_hour"] <= 8 and 15 <= labels["PM peak"]["busiest_hour"] <= 17
     we = pt.detect_peaks(volume, "weekend")
-    assert all(p["label"] == "PM peak" for p in we["periods"])  # no commuter morning peak at weekends
+    assert all(p["label"] != "AM peak" for p in we["periods"])  # no commuter morning peak at weekends
 
 
 def test_weather_and_holiday_effects_have_right_sign(volume):
